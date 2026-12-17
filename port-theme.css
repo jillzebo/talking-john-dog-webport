@@ -1,0 +1,33 @@
+/* Theme and embedded font supplied in D:/myportingtom/mytalkingweb/index.html. */
+@font-face{font-family:'Google Sans Flex Rounded';src:url('port-ui.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+:root{font-family:'Google Sans Flex Rounded',Arial,sans-serif;font-synthesis:none;color-scheme:dark;--background:#19171c;--surface:#262229;--container:#44313e;--accent:#f1afcf;--text:#f5ebf1;--muted:#c4b4bf;--on-accent:#37212d;--surface-high:color-mix(in srgb,var(--surface),var(--text) 5%);--outline:color-mix(in srgb,var(--muted) 45%,transparent);--ease:cubic-bezier(.2,0,0,1);--ease-decelerate:cubic-bezier(.05,.7,.1,1);--motion-spatial:cubic-bezier(.2,.9,.3,1.12)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--background);color:var(--text);font:14px/1.4 'Google Sans Flex Rounded',Arial,sans-serif}
+#wrap{display:flex;flex-direction:column;width:100%;height:100%;height:100dvh}
+#game-area{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{display:block;flex:none;background:#000;outline:0}
+#port-toolbar{position:fixed;z-index:40;top:max(3px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));display:flex;gap:3px;padding:3px;border-radius:999px;background:var(--surface);box-shadow:0 2px 8px #0004}
+.port-button{border:0;border-radius:999px;background:var(--container);color:var(--text);font:600 13px/1.3 'Google Sans Flex Rounded',Arial,sans-serif;cursor:pointer;padding:8px 13px;transition:background-color 150ms var(--ease),color 150ms var(--ease),border-radius 400ms var(--motion-spatial)}
+#port-log-toggle{display:grid;place-items:center;width:29px;height:25px;padding:0;font:600 12px/1 ui-monospace,monospace}
+.port-button[aria-expanded='true']{background:var(--accent);color:var(--on-accent)}
+.port-button:active{border-radius:10px}
+.port-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#port-log-toggle[data-error]{color:#ffb4ab}
+#port-log-panel{position:fixed;z-index:45;right:8px;bottom:max(16px,env(safe-area-inset-bottom));width:min(760px,calc(100vw - 16px));height:min(42vh,360px);box-sizing:border-box;padding:18px;border:1px solid var(--outline);border-radius:24px;background:var(--surface);color:var(--text);box-shadow:0 8px 24px #0005;animation:port-panel-in 200ms var(--ease-decelerate)}
+#port-log-panel[hidden],#payload-loader[hidden],#payload-progress[hidden],#port-notice[hidden]{display:none}
+#port-log-panel header{display:flex;gap:8px;align-items:center}
+#port-log-panel strong{flex:1;font-size:16px;font-weight:600}
+pre#log{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;height:calc(100% - 44px);margin:10px 0 0;font:11px/1.5 ui-monospace,monospace;user-select:text}
+#payload-loader{position:fixed;z-index:30;left:50%;top:32%;transform:translateX(-50%);box-sizing:border-box;width:min(85vw,460px);padding:20px;border:1px solid var(--outline);border-radius:28px;background:var(--surface);color:var(--text);font:15px/1.5 'Google Sans Flex Rounded',Arial,sans-serif;box-shadow:0 8px 28px #0005}
+#status{font-weight:550;overflow-wrap:anywhere}
+#payload-progress{display:block;width:100%;height:7px;margin:12px 0 9px;overflow:hidden;border:0;border-radius:999px;accent-color:var(--accent)}
+#payload-progress::-webkit-progress-bar{background:var(--container);border-radius:999px}
+#payload-progress::-webkit-progress-value{background:var(--accent);border-radius:999px}
+#payload-progress::-moz-progress-bar{background:var(--accent);border-radius:999px}
+#payload-detail{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#payload-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#payload-actions[hidden]{display:none}
+#payload-retry{padding:11px 20px;background:var(--accent);color:var(--on-accent);font-size:14px}
+#port-notice{pointer-events:none;position:fixed;z-index:35;bottom:16px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(90vw,560px);padding:14px 18px;border:1px solid var(--outline);border-radius:20px;background:var(--surface);box-shadow:0 8px 24px #0005;font-size:13px}
+@media(hover:hover){.port-button:hover{background:var(--surface-high)}.port-button[aria-expanded='true']:hover,#payload-retry:hover{filter:brightness(1.08)}}
+@keyframes port-panel-in{from{opacity:0;translate:0 -5px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@media(prefers-reduced-motion:reduce){.port-button,#port-log-panel{animation:none;transition:none}}
